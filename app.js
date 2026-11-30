@@ -298,4 +298,4 @@ function playSuccessSound() {
   gain.connect(ctx.destination);
   osc.start();
   osc.stop(ctx.currentTime + 0.25);
-    }
+      }
