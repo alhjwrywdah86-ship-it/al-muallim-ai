@@ -1,1 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المدرس الذكي | AL-MUALLIM AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-theme">
 
+  <!-- الشريط العلوي -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="brand" onclick="navigateTo('home')">
+        <span class="logo-icon">🎓</span>
+        <div>
+          <h1>المدرس الذكي</h1>
+          <small>AL-MUALLIM AI</small>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <button class="nav-btn active" data-target="home" onclick="navigateTo('home')">الرئيسية</button>
+        <button class="nav-btn" data-target="library" onclick="navigateTo('library')">المكتبة التعليمية</button>
+        <button class="nav-btn" data-target="teacher" onclick="navigateTo('teacher')">لوحة المعلم</button>
+        <button id="theme-toggle" class="icon-btn" title="تغيير المظهر" onclick="toggleTheme()">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. الصفحة الرئيسية -->
+    <section id="home" class="view active">
+      <div class="hero-card">
+        <span class="badge-pill">من كتابك إلى تجربة تعليمية ذكية</span>
+        <h2 class="ruqaa-title">حوّل كتبك المدرسية إلى بيئات تفاعلية بالذكاء الاصطناعي</h2>
+        <p class="hero-desc">
+          ارفع أي كتاب بصيغة PDF في اللغة العربية أو أي تخصص دراسي، ليقوم النظام بتحليل دروسه، استخراج تدريباته، وتقديم شروحات ذكية وألعاب تعليمية تفاعلية لطلابك.
+        </p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="navigateTo('teacher')">👨‍🏫 دخول المعلم / إضافة كتاب</button>
+          <button class="btn btn-secondary" onclick="navigateTo('library')">🎒 دخول الطالب / تصفح الكتب</button>
+        </div>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-item card-blue">
+          <h3>📚 تحليل ذكي للكتب</h3>
+          <p>استخراج الفصول والدروس والتدريبات تلقائياً من ملفات PDF مع ربط كل سؤال بصفحته.</p>
+        </div>
+        <div class="feature-item card-purple">
+          <h3>🧠 ذكاء اصطناعي مقيد بالمنهج</h3>
+          <p>إجابات وشروحات تستند حصراً إلى قواعد وأمثلة الدرس الموجود في الكتاب المدرسي.</p>
+        </div>
+        <div class="feature-item card-gold">
+          <h3>🎮 بطاقات وتحديات تفاعلية</h3>
+          <p>نظام بطاقات ملونة، قراءة صوتية فصيحة، ومسابقات بنقاط لتعزيز تفاعل الطلاب.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. المكتبة التعليمية -->
+    <section id="library" class="view">
+      <div class="section-header">
+        <h2>📚 المكتبة التعليمية</h2>
+        <div class="filters">
+          <input type="text" id="search-input" placeholder="ابحث عن كتاب أو مادة..." oninput="filterBooks()">
+          <select id="subject-filter" onchange="filterBooks()">
+            <option value="all">جميع المواد</option>
+            <option value="النحو">النحو</option>
+            <option value="البلاغة">البلاغة</option>
+            <option value="الأدب">الأدب</option>
+            <option value="العلوم">العلوم</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="books-grid" class="books-grid">
+        <!-- يتم توليد الكتب هنا عبر JavaScript -->
+      </div>
+    </section>
+
+    <!-- 3. لوحة تحكم المعلم -->
+    <section id="teacher" class="view">
+      <div class="section-header">
+        <h2>👨‍🏫 لوحة تحكم المعلم</h2>
+        <button class="btn btn-primary" onclick="toggleAddBookModal(true)">+ إضافة كتاب جديد (PDF)</button>
+      </div>
+
+      <div class="teacher-stats">
+        <div class="stat-box">
+          <span class="stat-num" id="total-books-count">0</span>
+          <span>الكتب المرفوعة</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">12</span>
+          <span>الدروس المحللة</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">88%</span>
+          <span>متوسط إتقان الطلاب</span>
+        </div>
+      </div>
+
+      <h3>كتبي التعليمية</h3>
+      <div id="teacher-books-list" class="books-grid">
+        <!-- قائمة كتب المعلم مع زر الحذف -->
+      </div>
+    </section>
+
+    <!-- 4. بيئة التعلم التفاعلية (معاينة أولية) -->
+    <section id="study-room" class="view">
+      <div class="section-header">
+        <button class="btn btn-outline" onclick="navigateTo('library')">→ العودة للمكتبة</button>
+        <h2 id="active-book-title">اسم الكتاب</h2>
+        <span class="points-badge">🏆 النقاط: <strong id="user-points">0</strong></span>
+      </div>
+
+      <!-- تقسيم الصفحة: الكتاب في الأعلى/الجانب والتدريبات تحته/بجانبه -->
+      <div class="workspace-layout">
+        <!-- منطقة عرض الكتاب -->
+        <div class="pdf-viewer-box">
+          <div class="pdf-toolbar">
+            <span>📄 صفحة الكتاب الأصلية (صفحة 42)</span>
+            <div>
+              <button class="sm-btn">السابقة</button>
+              <button class="sm-btn">التالية</button>
+            </div>
+          </div>
+          <div class="pdf-placeholder">
+            <h4>الدرس الرابع: المفعول المطلق</h4>
+            <p><strong>القاعدة:</strong> المفعول المطلق مصدر منصوب يُذكر بعد فعل من لفظه لتوكيده، أو لبيان نوعه، أو لبيان عدده.</p>
+            <p><strong>الأمثلة:</strong> اجتهد الطالبُ اجتهاداً (مؤكد للفعل) — سرتُ سيرَ العقلاءِ (مبين للنوع).</p>
+            <hr>
+            <p><strong>التدريبات:</strong></p>
+            <p>1. استخرج المفعول المطلق من الجملة: (انتصر الجيشُ انتصاراً عظيماً).</p>
+            <p>2. أعرب كلمة (اجتهاداً) في جملة: (اجتهد العاملُ اجتهاداً).</p>
+          </div>
+        </div>
+
+        <!-- منطقة الأسئلة التفاعلية -->
+        <div class="interactive-panel">
+          <h3>🎯 اختر رقم السؤال لحله:</h3>
+          <div class="question-numbers">
+            <button class="q-num-btn active" onclick="selectQuestion(1)">1</button>
+            <button class="q-num-btn" onclick="selectQuestion(2)">2</button>
+            <button class="q-num-btn" onclick="selectQuestion(3)">3</button>
+          </div>
+
+          <!-- بطاقة السؤال (زرقاء) -->
+          <div id="question-card" class="edu-card card-blue">
+            <div class="card-tag">السؤال رقم 1 • صفحة 42</div>
+            <p id="question-text" class="card-main-text">استخرج المفعول المطلق من الجملة الآتية وبين نوعه: (انتصر الجيشُ انتصاراً عظيماً).</p>
+            <div class="card-actions">
+              <button class="btn btn-primary" onclick="showSmartSolution()">✨ حل السؤال بالذكاء الاصطناعي</button>
+              <button class="btn btn-secondary" onclick="speakText()">🔊 اقرأ لي</button>
+            </div>
+          </div>
+
+          <!-- بطاقة الإجابة (خضراء) -->
+          <div id="answer-card" class="edu-card card-green hidden">
+            <div class="card-tag">✅ الإجابة النموذجية (وفق قاعدة الدرس)</div>
+            <p id="answer-text" class="card-main-text"></p>
+          </div>
+
+          <!-- بطاقة القاعدة النحوية (بنفسجية) -->
+          <div id="rule-card" class="edu-card card-purple hidden">
+            <div class="card-tag">📘 القاعدة المرتبطة من الكتاب</div>
+            <p id="rule-text"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- نافذة إضافة كتاب جديد -->
+  <div id="add-book-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>➕ إضافة كتاب مدرسي جديد</h3>
+        <button class="close-btn" onclick="toggleAddBookModal(false)">✕</button>
+      </div>
+      <form onsubmit="handleAddBook(event)">
+        <div class="form-group">
+          <label>اسم الكتاب</label>
+          <input type="text" id="book-name" required placeholder="مثال: قواعد اللغة العربية">
+        </div>
+        <div class="form-group">
+          <label>المادة / الفرع</label>
+          <select id="book-subject" required>
+            <option value="النحو">النحو</option>
+            <option value="البلاغة">البلاغة</option>
+            <option value="الأدب">الأدب والنصوص</option>
+            <option value="العلوم">العلوم</option>
+            <option value="الرياضيات">الرياضيات</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>الصف الدراسي</label>
+          <input type="text" id="book-grade" required placeholder="مثال: الصف العاشر">
+        </div>
+        <div class="form-group">
+          <label>ملف الكتاب (PDF)</label>
+          <input type="file" id="book-file" accept=".pdf" required>
+        </div>
+        <button type="submit" class="btn btn-primary full-width">🚀 ابدأ التحليل الذكي وإضافة الكتاب</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+  </html>
